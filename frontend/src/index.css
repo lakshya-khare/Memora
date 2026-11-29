@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Apple Dynamic HIG Color Tokens - Dark First (OLED Pitch Black) */
+    --system-bg: #000000;
+    --secondary-system-bg: #1C1C1E;
+    --tertiary-system-bg: #2C2C2E;
+    --grouped-bg: #000000;
+    --secondary-grouped-bg: #1C1C1E;
+
+    /* Label Opacity Matrix */
+    --label: #FFFFFF;
+    --label-secondary: rgba(235, 235, 245, 0.60);
+    --label-tertiary: rgba(235, 235, 245, 0.30);
+    --label-quaternary: rgba(235, 235, 245, 0.18);
+
+    /* Hairline Separators */
+    --separator: rgba(84, 84, 88, 0.36);
+    --separator-opaque: #38383A;
+
+    /* Apple Dynamic Accent Tokens */
+    --system-blue: #0A84FF;
+    --system-green: #30D158;
+    --system-indigo: #5E5CE6;
+    --system-orange: #FF9F0A;
+    --system-pink: #FF375F;
+    --system-purple: #BF5AF2;
+    --system-red: #FF453A;
+    --system-teal: #64D2FF;
+    --system-yellow: #FFD60A;
+    --system-mint: #63E6E2;
+    --system-cyan: #70D7FF;
+
+    /* Apple Material Constants */
+    --glass-blur: blur(25px);
+    --glass-saturate: saturate(180%);
+    --glass-border: 0.5px solid rgba(255, 255, 255, 0.12);
+    --glass-specular: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.18);
+  }
+
+  body {
+    background-color: var(--system-bg);
+    color: var(--label);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    user-select: none;
+  }
+}
+
+/* Apple Typography Optical Sizing & Kerning */
+.sf-large-title {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-size: 34px;
+  line-height: 41px;
+  letter-spacing: -0.022em;
+  font-weight: 700;
+}
+
+.sf-title-1 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.020em;
+  font-weight: 700;
+}
+
+.sf-title-2 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.018em;
+  font-weight: 700;
+}
+
+.sf-title-3 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  font-size: 20px;
+  line-height: 25px;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.sf-headline {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.012em;
+  font-weight: 600;
+}
+
+.sf-body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.010em;
+  font-weight: 400;
+}
+
+.sf-callout {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 16px;
+  line-height: 21px;
+  letter-spacing: -0.008em;
+  font-weight: 400;
+}
+
+.sf-subheadline {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+}
+
+.sf-footnote {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0em;
+  font-weight: 400;
+}
+
+.sf-caption-1 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: +0.015em;
+  font-weight: 500;
+}
+
+.sf-caption-2 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: +0.025em;
+  font-weight: 600;
+}
+
+/* Apple Multi-layer Liquid Glass Materials */
+.apple-glass-dock {
+  background: rgba(22, 22, 24, 0.72);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.22), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+}
+
+.apple-glass-card {
+  background: rgba(24, 24, 27, 0.88);
+  border: 0.5px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.apple-glass-nav {
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.10);
+}
+
+/* Apple Touch & Active Physics (Instant < 100ms response) */
+.apple-pressable {
+  transition: transform 100ms cubic-bezier(0.2, 0, 0, 1), opacity 100ms ease;
+  will-change: transform;
+}
+
+.apple-pressable:active {
+  transform: scale(0.975);
+  opacity: 0.88;
+}
+
+/* Hide scrollbars while maintaining full scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Apple Light Mode Theme Overrides */
+[data-theme="light"] {
+  --system-bg: #F5F5F7;
+  --secondary-system-bg: #FFFFFF;
+  --tertiary-system-bg: #E5E5EA;
+  --grouped-bg: #F2F2F7;
+  --secondary-grouped-bg: #FFFFFF;
+  --label: #1D1D1F;
+  --label-secondary: rgba(60, 60, 67, 0.75);
+  --label-tertiary: rgba(60, 60, 67, 0.45);
+  --separator: rgba(60, 60, 67, 0.16);
+}
+
+[data-theme="light"] body {
+  background-color: #F5F5F7;
+  color: #1D1D1F;
+}
+
+[data-theme="light"] .apple-glass-dock {
+  background: rgba(255, 255, 255, 0.82);
+  border: 0.5px solid rgba(0, 0, 0, 0.10);
+  box-shadow: inset 0 0.5px 0 0 rgba(255, 255, 255, 0.9), 0 18px 36px -14px rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="light"] .apple-glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .apple-glass-nav {
+  background: rgba(245, 245, 247, 0.82);
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .bg-black {
+  background-color: #F5F5F7;
+}
+
+[data-theme="light"] .text-white {
+  color: #1D1D1F;
+}
+
+[data-theme="light"] .text-neutral-200 {
+  color: #27272A;
+}
+
+[data-theme="light"] .text-neutral-300 {
+  color: #3F3F46;
+}
+
+[data-theme="light"] .text-neutral-400 {
+  color: #52525B;
+}
+
+[data-theme="light"] .text-neutral-500 {
+  color: #71717A;
+}
+
+[data-theme="light"] .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .bg-white\/15 {
+  background-color: rgba(0, 0, 0, 0.09);
+}
+
+[data-theme="light"] .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .border-white\/15 {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="light"] .divide-white\/10 > :not(:last-child) {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Keep full-screen Lightbox & Slideshow overlays cinematic dark in Light mode */
+[data-theme="light"] .fixed.inset-0.z-\[100\],
+[data-theme="light"] .fixed.inset-0.z-\[110\] {
+  background-color: rgba(0, 0, 0, 0.95);
+  color: #FFFFFF;
+}
+[data-theme="light"] .fixed.inset-0.z-\[100\] .text-white,
+[data-theme="light"] .fixed.inset-0.z-\[110\] .text-white {
+  color: #FFFFFF;
+}
+[data-theme="light"] .fixed.inset-0.z-\[100\] .apple-glass-card,
+[data-theme="light"] .fixed.inset-0.z-\[100\] .apple-glass-nav,
+[data-theme="light"] .fixed.inset-0.z-\[100\] .apple-glass-dock {
+  background: rgba(22, 22, 24, 0.85);
+  border-color: rgba(255, 255, 255, 0.14);
+}

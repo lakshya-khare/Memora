@@ -1,0 +1,12 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.10.0
+watchdog>=6.0.0
+pillow>=11.0.0
+exifread>=3.0.0
+xxhash>=3.5.0
+numpy>=2.1.0
+onnxruntime>=1.20.0
+tokenizers>=0.20.0
+av>=13.0.0
+websockets>=13.0
